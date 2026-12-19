@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071711">
+<title>FoodEase — Fresh food, closer to you</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="navwrap">
+    <a href="#home" class="brand" data-action="browse" aria-label="FoodEase home"><span class="brandmark">f.</span>Food<span>Ease</span></a>
+    <nav aria-label="Main navigation"><a href="#home" data-action="browse">Discover</a><a href="#restaurants" data-action="restaurants">Restaurants</a><a href="#menu" data-action="menu">Menu</a><button class="navlink" data-action="dashboard" id="dashboard-nav">My orders</button></nav>
+    <div class="nav-actions"><button class="ghost profile-btn" data-action="account" id="account-btn">Sign in</button><button class="primary basket-btn" data-action="cart"><span class="basket-icon" aria-hidden="true"></span> Cart <span class="counter" id="cart-count">0</span></button></div>
+  </div>
+</header>
+<main class="shell">
+  <div class="service-line"><div><span class="status-dot" id="status-dot"></span><span id="connection">Connecting to FoodEase…</span></div><button class="text-button" id="mode-btn" data-action="mode">Try demo mode</button></div>
+  <div id="storefront">
+    <section class="hero" id="home">
+      <div class="hero-copy"><span class="eyebrow"><span class="tiny-dot"></span> FRESH • FAST • LOCAL</span><h1>Good food.<br><em>Great mood.</em></h1><p>From your favourite kitchens to your doorstep. Discover something delicious today.</p>
+        <div class="hero-search">
+    <label class="searchbox">
+        <span>⌕</span>
+        <input id="search" type="search"
+               placeholder="Search food or restaurants..."
+               aria-label="Search menu">
+    </label>
+    <button class="primary" data-action="menu">Search</button>
+</div>
+      <div class="hero-actions"><a class="primary big" href="#menu" data-action="menu">Explore menu <span>→</span></a><a class="ghost big" href="#restaurants" data-action="restaurants">Find restaurants</a></div>
+      <div class="hero-stats"><div><strong id="kitchen-count">—</strong><small>Local kitchens</small></div><div><strong id="dish-count">—</strong><small>Menu favourites</small></div><div><strong>PKR</strong><small>Local pricing</small></div></div>
+      </div><div class="hero-photo"><img src="assets/hero.jpg" alt="Fresh pizza topped with vegetables and herbs"><div class="photo-caption"><span class="caption-icon">✦</span><div><b>Made for cravings.</b><small>Fresh from the kitchen</small></div></div></div>
+    </section>
+    <section id="restaurants" class="section">
+      <div class="section-heading"><div><h2>Explore kitchens</h2><p>Find your next favourite restaurant.</p></div><button class="text-button" data-action="clear" id="clear-restaurant">View all dishes →</button></div>
+      <div class="restaurant-grid" id="restaurant-grid"><div class="empty">Loading restaurants…</div></div>
+    </section>
+    <section id="menu" class="section">
+      <div class="section-heading menu-heading"><div><h2>What's on the menu?</h2><p id="menu-subtitle">Something delicious for every craving.</p></div></div>
+      <div class="filters" id="filters"></div>
+      <div class="food-grid" id="food-grid"><div class="empty">Loading the menu…</div></div>
+    </section>
+  </div>
+  <section id="dashboard" hidden>
+    <div class="dashboard-banner glass"><div><span class="eyebrow" id="role-label">CUSTOMER</span><h1 id="dashboard-title">My orders</h1><p id="dashboard-description"></p></div><div class="hero-actions"><button class="ghost" data-action="browse">← Discover food</button><button class="primary" data-action="refresh">Refresh</button></div></div>
+    <div class="metrics" id="metrics"></div>
+    <div id="dashboard-content"></div>
+  </section>
+  <footer><a class="brand" href="#home" data-action="browse"><span class="brandmark">f.</span>Food<span>Ease</span></a><span>Software Engineering Project · 2026</span><span>Made for good food.</span></footer>
+</main>
+<div class="overlay" id="overlay" hidden data-action="close"></div>
+<aside id="cart-panel" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2 id="cart-title">My cart</h2></div><button class="icon-btn" data-action="close" aria-label="Close cart">×</button></div>
+  <div id="cart-items" class="drawer-body"></div>
+  <div class="drawer-foot"><div class="total-row"><span>Subtotal</span><strong id="cart-total">Rs. 0</strong></div><small>Delivery fee: Rs. 0 (project demo)</small><button class="primary big full" data-action="checkout" id="checkout-btn">Continue to checkout →</button></div>
+</aside>
+<dialog id="modal" class="modal glass"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" data-action="close-modal" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="assets/supabase.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
